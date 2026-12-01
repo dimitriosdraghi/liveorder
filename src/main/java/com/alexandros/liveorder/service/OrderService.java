@@ -3,6 +3,7 @@ package com.alexandros.liveorder.service;
 import java.math.BigDecimal;
 import java.util.List;
 
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
 import com.alexandros.liveorder.dto.CreateOrderRequest;
@@ -18,12 +19,19 @@ import com.alexandros.liveorder.repository.OrderRepository;
 @Service
 public class OrderService {
 
+    private static final String STORE_TOPIC = "/topic/store/orders";
+    private static final String ORDER_TOPIC = "/topic/orders/";
+
     private final OrderRepository orderRepository;
     private final MenuItemRepository menuItemRepository;
+    private final SimpMessagingTemplate messagingTemplate;
 
-    public OrderService(OrderRepository orderRepository, MenuItemRepository menuItemRepository) {
+    public OrderService(OrderRepository orderRepository,
+                        MenuItemRepository menuItemRepository,
+                        SimpMessagingTemplate messagingTemplate) {
         this.orderRepository = orderRepository;
         this.menuItemRepository = menuItemRepository;
+        this.messagingTemplate = messagingTemplate;
     }
 
     public OrderResponse createOrder(CreateOrderRequest request) {
@@ -36,7 +44,10 @@ public class OrderService {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         Order order = new Order(request.customerName(), request.address(), items, total);
-        return OrderResponse.from(orderRepository.save(order));
+        OrderResponse response = OrderResponse.from(orderRepository.save(order));
+
+        messagingTemplate.convertAndSend(STORE_TOPIC, response);
+        return response;
     }
 
     public List<OrderResponse> getAllOrders() {
@@ -53,7 +64,11 @@ public class OrderService {
     public OrderResponse updateStatus(String id, OrderStatus status) {
         Order order = findOrder(id);
         order.setStatus(status);
-        return OrderResponse.from(orderRepository.save(order));
+        OrderResponse response = OrderResponse.from(orderRepository.save(order));
+
+        messagingTemplate.convertAndSend(ORDER_TOPIC + id, response);
+        messagingTemplate.convertAndSend(STORE_TOPIC, response);
+        return response;
     }
 
     private Order findOrder(String id) {
@@ -68,3 +83,4 @@ public class OrderService {
         return new OrderItem(menuItem.getId(), menuItem.getName(), menuItem.getPrice(), requestItem.quantity());
     }
 }
+
