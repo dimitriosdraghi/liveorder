@@ -1,0 +1,556 @@
+/* ============================================================
+   LiveOrder — κοινό στυλ για όλες τις σελίδες
+   ============================================================ */
+
+/* ---------- 1. Χρώματα σε ένα σημείο (μεταβλητές CSS) ---------- */
+:root {
+    --bg: #fff7f0;
+    --card: #ffffff;
+    --text: #2d2a26;
+    --muted: #7a726a;
+    --accent: #ff6b35;
+    --accent-dark: #e8551d;
+    --new: #4dabf7;
+    --preparing: #ff922b;
+    --on-the-way: #fcc419;
+    --delivered: #51cf66;
+    --radius: 16px;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- 2. Βάση ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* ---------- 3. Πάνω μπάρα ---------- */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background: var(--accent);
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Ένδειξη «Live»: γκρι όταν δεν είμαι συνδεδεμένος, πράσινη όταν είμαι */
+.live {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.2);
+    font-size: 0.9rem;
+}
+
+.live.on {
+    background: rgba(255, 255, 255, 0.25);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* ---------- 4. Κουμπιά ---------- */
+.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    background: var(--accent);
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    background: var(--accent-dark);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.btn-light {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 6px 12px;
+    font-size: 0.9rem;
+}
+
+.btn-light:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+/* ---------- 5. Αρχική σελίδα (index.html) ---------- */
+.landing {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    padding: 48px 24px;
+}
+
+.landing-card {
+    width: 280px;
+    padding: 32px 24px;
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    text-align: center;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform 0.2s;
+}
+
+.landing-card:hover {
+    transform: translateY(-6px);
+}
+
+.landing-emoji {
+    font-size: 4rem;
+}
+
+.landing-hint {
+    text-align: center;
+    color: var(--muted);
+}
+
+/* ---------- 6. Σελίδα πελάτη: μενού + καλάθι ---------- */
+.layout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 24px;
+}
+
+.menu {
+    flex: 2;
+    min-width: 300px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.card {
+    width: 220px;
+    padding: 16px;
+    border: 2px solid transparent;
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+/* Η κάρτα «ανάβει» όταν έχει μπει στο καλάθι */
+.card.selected {
+    border-color: var(--accent);
+}
+
+.card-emoji {
+    font-size: 3rem;
+}
+
+.card-name {
+    margin: 8px 0 4px;
+    font-size: 1.1rem;
+}
+
+.card-description {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.card-price {
+    margin-bottom: 12px;
+    color: var(--accent-dark);
+    font-weight: bold;
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.qty-btn {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--accent-dark);
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.qty-btn:hover {
+    background: var(--accent);
+    color: white;
+}
+
+.qty {
+    min-width: 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Το καλάθι */
+.cart {
+    flex: 1;
+    min-width: 280px;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+}
+
+.cart h2 {
+    margin-top: 0;
+}
+
+.cart-count {
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.9rem;
+}
+
+.cart-items {
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.cart-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed #eee;
+}
+
+.cart-empty {
+    color: var(--muted);
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.cart input {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 1rem;
+}
+
+.cart .btn {
+    width: 100%;
+}
+
+.message {
+    min-height: 1.2em;
+    margin: 8px 0 0;
+    color: #d6336c;
+    text-align: center;
+}
+
+/* ---------- 7. Σελίδα πελάτη: παρακολούθηση παραγγελίας ---------- */
+.tracking {
+    max-width: 640px;
+    margin: 32px auto;
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.status-emoji {
+    font-size: 4rem;
+}
+
+.status-message {
+    margin: 8px 0 24px;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+/* Ο stepper: 4 βήματα στη σειρά */
+.stepper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.step {
+    flex: 1;
+    position: relative;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* Η γραμμή που ενώνει ένα βήμα με το επόμενο */
+.step::after {
+    content: "";
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    width: 100%;
+    height: 4px;
+    background: #eee;
+    z-index: 0;
+    transition: background 0.5s;
+}
+
+.step:last-child::after {
+    display: none;
+}
+
+.step-circle {
+    position: relative;
+    z-index: 1;
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 6px;
+    border-radius: 50%;
+    background: #eee;
+    line-height: 48px;
+    font-size: 1.4rem;
+    transition: background 0.5s, transform 0.3s;
+}
+
+.step.done {
+    color: var(--text);
+}
+
+.step.done .step-circle,
+.step.done::after {
+    background: var(--delivered);
+}
+
+.step.current {
+    color: var(--text);
+    font-weight: bold;
+}
+
+.step.current .step-circle {
+    background: var(--accent);
+    transform: scale(1.15);
+    animation: pulse 1.5s infinite;
+}
+
+.tracking-items {
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+}
+
+.celebrate {
+    animation: bounce 0.8s ease 3;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+}
+
+/* ---------- 8. Ετικέτες κατάστασης (badge) ---------- */
+.badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.badge.new        { background: var(--new); }
+.badge.preparing  { background: var(--preparing); }
+.badge.on-the-way { background: var(--on-the-way); color: var(--text); }
+.badge.delivered  { background: var(--delivered); }
+
+/* ---------- 9. Σελίδα καταστήματος ---------- */
+.counters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 24px 24px 0;
+}
+
+.counter {
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+    font-weight: bold;
+}
+
+.orders {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 24px;
+}
+
+.order-card {
+    width: 300px;
+    padding: 16px;
+    border-left: 6px solid var(--new);
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow: var(--shadow);
+    transition: opacity 0.3s;
+}
+
+.order-card.preparing  { border-left-color: var(--preparing); }
+.order-card.on-the-way { border-left-color: var(--on-the-way); }
+.order-card.delivered  { border-left-color: var(--delivered); opacity: 0.6; }
+
+/* Η νέα παραγγελία «αναβοσβήνει» μία φορά όταν έρχεται */
+.order-card.flash {
+    animation: flash 1s ease 2;
+}
+
+@keyframes flash {
+    0%, 100% { background: var(--card); }
+    50% { background: #ffe8d9; }
+}
+
+.order-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.order-id {
+    font-weight: bold;
+}
+
+.order-time {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.order-customer {
+    margin: 4px 0;
+    font-weight: bold;
+}
+
+.order-address {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.order-items {
+    margin: 0 0 8px;
+    padding-left: 18px;
+}
+
+.order-total {
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.order-card .btn {
+    width: 100%;
+}
+
+.empty-orders {
+    color: var(--muted);
+}
+
+/* ---------- 10. Toast (μήνυμα που εμφανίζεται κάτω δεξιά) ---------- */
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: var(--text);
+    color: white;
+    box-shadow: var(--shadow);
+    font-weight: bold;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* ---------- Υπογραφή (footer) ---------- */
+.footer {
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.footer a {
+    color: var(--accent-dark);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+}
+/* ---------- 11. Κρυφό στοιχείο ----------
+   Τελευταίο στο αρχείο, ώστε να υπερισχύει (π.χ. του display: flex του .layout) */
+.hidden {
+    display: none;
+}
+.hidden {
+    display: none;
+}

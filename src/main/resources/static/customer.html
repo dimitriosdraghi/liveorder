@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveOrder · Πελάτης</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h1><a href="index.html">🛵 LiveOrder</a></h1>
+    <div class="header-right">
+        <span id="live" class="live">⚪ Offline</span>
+    </div>
+</header>
+
+<!-- Οθόνη 1: παραγγελία (μενού + καλάθι) -->
+<main id="ordering" class="layout">
+    <section id="menu" class="menu">
+        <p>Φόρτωση μενού...</p>
+    </section>
+
+    <aside class="cart">
+        <h2>🛒 Καλάθι <span id="cart-count" class="cart-count">0</span></h2>
+        <ul id="cart-items" class="cart-items"></ul>
+        <div class="cart-total">
+            <span>Σύνολο</span>
+            <span id="total">0.00 €</span>
+        </div>
+        <input id="customer-name" type="text" placeholder="Το όνομά σου" maxlength="50">
+        <input id="address" type="text" placeholder="Διεύθυνση παράδοσης" maxlength="200">
+        <button id="order-button" class="btn" disabled>Παραγγελία</button>
+        <p id="message" class="message"></p>
+    </aside>
+</main>
+
+<!-- Οθόνη 2: παρακολούθηση παραγγελίας (κρυφή στην αρχή) -->
+<main id="tracking" class="tracking hidden">
+    <p>Παραγγελία <strong id="order-id"></strong> · <span id="tracking-name"></span></p>
+    <div id="status-emoji" class="status-emoji">🧾</div>
+    <p id="status-message" class="status-message"></p>
+
+    <div class="stepper">
+        <div id="step-NEW" class="step">
+            <div class="step-circle">🧾</div>Ελήφθη
+        </div>
+        <div id="step-PREPARING" class="step">
+            <div class="step-circle">👨‍🍳</div>Ετοιμάζεται
+        </div>
+        <div id="step-ON_THE_WAY" class="step">
+            <div class="step-circle">🛵</div>Στον δρόμο
+        </div>
+        <div id="step-DELIVERED" class="step">
+            <div class="step-circle">🎉</div>Παραδόθηκε
+        </div>
+    </div>
+
+    <ul id="tracking-items" class="tracking-items"></ul>
+    <p><strong>Σύνολο: <span id="tracking-total"></span></strong></p>
+    <button id="new-order-button" class="btn">Νέα παραγγελία</button>
+</main>
+<footer class="footer">
+    Made by <strong>Alexandros Draghici</strong> ·
+    <a href="https://github.com/dimitriosdraghi" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/dimitrios-ntragkitsi-810886399/" target="_blank" rel="noopener">LinkedIn</a>
+</footer>
+<div id="toast" class="toast"></div>
+
+<!-- Βιβλιοθήκη STOMP για το WebSocket (από CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.5.0/bundles/stomp.umd.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/customer.js"></script>
+</body>
+</html>

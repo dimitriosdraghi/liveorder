@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiveOrder · Κατάστημα</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h1><a href="index.html">🏪 LiveOrder · Κατάστημα</a></h1>
+    <div class="header-right">
+        <button id="sound-button" class="btn btn-light">🔇 Ήχος off</button>
+        <span id="live" class="live">⚪ Offline</span>
+    </div>
+</header>
+
+<!-- Μετρητές ανά κατάσταση -->
+<section id="counters" class="counters"></section>
+
+<!-- Οι παραγγελίες (τις φτιάχνει η JavaScript) -->
+<main id="orders" class="orders">
+    <p>Φόρτωση παραγγελιών...</p>
+</main>
+
+<footer class="footer">
+    Made by <strong>Alexandros Draghici</strong> ·
+    <a href="https://github.com/dimitriosdraghi" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/dimitrios-ntragkitsi-810886399/" target="_blank" rel="noopener">LinkedIn</a>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.5.0/bundles/stomp.umd.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/store.js"></script>
+</body>
+</html>
