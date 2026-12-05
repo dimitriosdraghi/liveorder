@@ -25,11 +25,15 @@ public class MenuDataLoader implements CommandLineRunner {
         }
 
         menuItemRepository.saveAll(List.of(
-                new MenuItem("Σουβλάκι χοιρινό", "Καλαμάκι χοιρινό με λεμόνι", new BigDecimal("3.50")),
-                new MenuItem("Γύρος πίτα", "Πίτα με γύρο, ντομάτα, κρεμμύδι, τζατζίκι", new BigDecimal("4.00")),
-                new MenuItem("Πατάτες τηγανητές", "Μερίδα φρέσκες πατάτες", new BigDecimal("2.80")),
-                new MenuItem("Χωριάτικη σαλάτα", "Ντομάτα, αγγούρι, φέτα, ελιές", new BigDecimal("6.50")),
+                new MenuItem("Σουβλάκι χοιρινό", "souvlaki χοιρινό με λεμόνι", new BigDecimal("2.50")),
+                new MenuItem("Σουβλάκι κοτόπουλο", "souvlaki κοτόπουλο με λεμόνι", new BigDecimal("2.50")),
+                new MenuItem("Γύρος πίτα", "Πίτα με γύρο, ντομάτα, κρεμμύδι, τζατζίκι", new BigDecimal("4.80")),
+                new MenuItem("Πατάτες τηγανητές", "Μερίδα φρέσκες πατάτες", new BigDecimal("3.80")),
+                new MenuItem("Χωριάτικη σαλάτα", "Ντομάτα, αγγούρι, φέτα, ελιές", new BigDecimal("5.50")),
+                new MenuItem("Τζατζίκι", "Μερίδα τζατζίκι", new BigDecimal("1.50")),
+                new MenuItem("Τυροκαυτερή", "Μερίδα τυροκαυτερή", new BigDecimal("1.70")),
                 new MenuItem("Coca-Cola", "Κουτάκι 330ml", new BigDecimal("1.80"))
+
         ));
     }
 }

@@ -97,7 +97,7 @@ Open **http://localhost:8080** and put two browser windows side by side:
 - `http://localhost:8080/customer.html` — the customer
 
 Place an order as the customer and move it forward from the store page.
-The menu (5 dishes) is created automatically on first startup.
+The menu (8 dishes) is created automatically on first startup.
 
 ## Screenshots
 

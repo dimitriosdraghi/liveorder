@@ -37,6 +37,7 @@ function emojiFor(name) {
     if (lower.includes("γύρος")) return "🌯";
     if (lower.includes("πατάτες")) return "🍟";
     if (lower.includes("σαλάτα")) return "🥗";
+    if (lower.includes("τζατζίκι") || lower.includes("τυροκαυτερή")) return "🥣";
     if (lower.includes("cola")) return "🥤";
     return "🍽️";
 }
